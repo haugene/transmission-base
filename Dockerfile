@@ -22,6 +22,8 @@ ARG DEBIAN_FRONTEND=noninteractive
 # Optional Transmission dependencies are installed from the system so the
 # resulting binaries use Ubuntu packages (easier to refresh via image rebuilds)
 # instead of statically bundling third-party code into the daemon.
+# Exception: miniupnpc is bundled, because Ubuntu 26.04 ships 2.3.3, which lacks
+# the FD_SET crash fix that Transmission 4.1.5+ bundles (miniupnpc 2.3.5).
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         build-essential \
@@ -34,7 +36,6 @@ RUN apt-get update \
         libcurl4-openssl-dev \
         libssl-dev \
         libevent-dev \
-        libminiupnpc-dev \
         libnatpmp-dev \
         libdeflate-dev \
         libpsl-dev \
@@ -75,6 +76,7 @@ RUN cmake -B build -G Ninja \
         -DINSTALL_LIB=OFF \
         -DWITH_SYSTEMD=OFF \
         -DRUN_CLANG_TIDY=OFF \
+        -DUSE_SYSTEM_MINIUPNPC=OFF \
     && cmake --build build \
     && cmake --install build --strip \
     && rm -rf build
@@ -103,7 +105,6 @@ RUN apt-get update \
         libcurl4t64 \
         libssl3t64 \
         libevent-2.1-7t64 \
-        libminiupnpc21 \
         libnatpmp1t64 \
         libdeflate0 \
         libpsl5t64 \
