@@ -51,7 +51,7 @@ not look like a release:
 | --- | --- | --- |
 | `UBUNTU_VERSION` | `26.04` | Ubuntu LTS tag used for both build and runtime stages |
 | `TRANSMISSION_VERSION` | `4.1.5` | Transmission release built from the official source tarball |
-| `TRANSMISSION_SHA256` | `ce7d2d8b…` | Expected SHA-256 of that tarball (bump together with the version) |
+| `TRANSMISSION_SHA256` | `187b86e7…` | Expected SHA-256 of that tarball (bump together with the version) |
 
 `UBUNTU_VERSION` selects the Ubuntu tag, but the runtime library package
 names in the Dockerfile are chosen for the default LTS (currently 26.04).
@@ -69,7 +69,7 @@ Override versions explicitly (checksum from [transmissionbt.com/download](https:
 docker build \
   --build-arg UBUNTU_VERSION=26.04 \
   --build-arg TRANSMISSION_VERSION=4.1.5 \
-  --build-arg TRANSMISSION_SHA256=ce7d2d8b101f7eb54bc3cf0bc55f52f7ebd4a25fa48e00bdca9a7e0fc02617da \
+  --build-arg TRANSMISSION_SHA256=187b86e72850fad36d0cc29ec8a7e7983668c497c674c09247be881efe386105 \
   -t haugene/transmission-base:4.1.5-ubuntu26.04 \
   .
 ```
@@ -82,7 +82,7 @@ docker buildx build \
   --platform linux/amd64,linux/arm64,linux/arm/v7 \
   --build-arg UBUNTU_VERSION=26.04 \
   --build-arg TRANSMISSION_VERSION=4.1.5 \
-  --build-arg TRANSMISSION_ \
+  --build-arg TRANSMISSION_SHA256=187b86e72850fad36d0cc29ec8a7e7983668c497c674c09247be881efe386105 \
   -t haugene/transmission-base:4.1.5-ubuntu26.04 \
   --push \
   .
