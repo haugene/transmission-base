@@ -31,6 +31,7 @@ RUN apt-get update \
         ninja-build \
         pkg-config \
         xz-utils \
+        libarchive-tools \
         libcurl4-openssl-dev \
         libssl-dev \
         libevent-dev \
@@ -49,7 +50,7 @@ RUN curl -fsSL \
         "https://github.com/transmission/transmission/releases/download/${TRANSMISSION_VERSION}/transmission-${TRANSMISSION_VERSION}.tar.xz" \
         -o transmission.tar.xz \
     && echo "${TRANSMISSION_SHA256}  transmission.tar.xz" | sha256sum -c - \
-    && tar -xJf transmission.tar.xz \
+    && bsdtar -xJf transmission.tar.xz \
     && rm transmission.tar.xz \
     && mv "transmission-${TRANSMISSION_VERSION}" transmission
 
